@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Скидка на скидку, рассрочка 0%, ипотека: посчитайте сами и не дайте себя обмануть. Тренажёр на 7 дней по 15 минут.">
+<meta property="og:title" content="Не дай себя обмануть">
+<meta property="og:description" content="Магазины и банки считают лучше вас. Три живых расчёта и тренажёр на 7 дней.">
+<title>Не дай себя обмануть</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Golos+Text:wght@400;500;700&display=swap">
+<style>
+/* Layout: одна колонка-тетрадный лист с красным полем слева; на полях учительские пометки; расчёты живые. */
+:root {
+  --paper: #fbfaf4;
+  --grid: #d6e3f2;
+  --margin: #e06666;
+  --ink: #1f4fa8;
+  --red: #c8342b;
+  --green: #2e8c57;
+  --text: #24314d;
+  --muted: #5d6680;
+  --card: #ffffff;
+  --marker: #ffe36e;
+  --btn-text: #ffffff;
+  --hand: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  --body: 'Golos Text', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #16213a; --grid: #22325a; --margin: #b4474a; --ink: #8fb2ff; --red: #ff7b6e;
+    --green: #6fd39a; --text: #e3e8f5; --muted: #a3adc7; --card: #1c2a49; --marker: #6b5a12; --btn-text: #16213a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #16213a; --grid: #22325a; --margin: #b4474a; --ink: #8fb2ff; --red: #ff7b6e;
+  --green: #6fd39a; --text: #e3e8f5; --muted: #a3adc7; --card: #1c2a49; --marker: #6b5a12; --btn-text: #16213a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text); font-family: var(--body); font-size: 17px; line-height: 1.6;
+}
+.sheet {
+  max-width: 760px; margin: 0 auto; position: relative;
+  padding-block: 28px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .sheet { padding-left: 88px; }
+  .sheet::before { content: ""; position: absolute; left: 64px; top: 0; bottom: 0; width: 2px; background: var(--margin); }
+  .note { position: absolute; left: 14px; width: 40px; text-align: center; font-family: var(--hand); font-size: 46px; color: var(--red); line-height: 1; }
+}
+@media (max-width: 719px) { .note { display: none; } }
+section { position: relative; padding-block: 28px; }
+h1, h2 { font-family: var(--hand); color: var(--ink); line-height: 1.05; text-wrap: balance; margin: 0 0 12px; font-weight: 700; }
+h1 { font-size: clamp(46px, 9vw, 72px); }
+h1 .r, h2 .r { color: var(--red); }
+h2 { font-size: clamp(34px, 6vw, 46px); }
+p { margin: 0 0 12px; max-width: 62ch; }
+.eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+.u { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.hl { background: linear-gradient(transparent 55%, var(--marker) 55%); padding: 0 2px; }
+.hand { font-family: var(--hand); font-size: 1.45em; color: var(--red); line-height: 1.1; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: var(--btn-text);
+  font-weight: 700; font-size: 18px; text-decoration: none; padding: 16px 26px; border-radius: 10px;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--red) 60%, #000);
+}
+.btn:hover { transform: translateY(1px); box-shadow: 0 3px 0 color-mix(in srgb, var(--red) 60%, #000); }
+.btn:focus-visible, input:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.small { font-size: 14px; color: var(--muted); }
+
+/* «лист с расчётом» */
+.calc { background: var(--card); border: 2px solid var(--ink); border-radius: 4px 14px 6px 12px; padding: 18px 20px; margin-block: 16px; }
+.calc .row { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: end; }
+.calc label { display: flex; flex-direction: column; font-size: 14px; color: var(--muted); gap: 4px; min-width: 0; }
+.calc input[type=number] { width: 130px; font: 600 18px var(--body); color: var(--ink); background: transparent; border: none; border-bottom: 2px dashed var(--ink); padding: 2px 0; }
+.calc input[type=range] { width: 200px; accent-color: var(--red); }
+.res { margin-top: 14px; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.res div { min-width: 0; }
+.res .k { font-size: 14px; color: var(--muted); }
+.res .v { font-family: var(--hand); font-size: 36px; color: var(--ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+.res .v.bad { color: var(--red); }
+.res .v.ok { color: var(--green); }
+.wrong { font-family: var(--hand); font-size: 30px; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+
+.days { display: grid; gap: 0; border: 2px solid var(--ink); border-radius: 6px; overflow: hidden; background: var(--card); }
+.days div { display: grid; grid-template-columns: 70px 1fr; gap: 12px; padding: 10px 14px; border-top: 1px dashed var(--grid); }
+.days div:first-child { border-top: none; }
+.days b { font-family: var(--hand); font-size: 24px; color: var(--red); font-weight: 700; }
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.who div { background: var(--card); border-left: 4px solid var(--ink); padding: 12px 14px; min-width: 0; }
+.who strong { display: block; color: var(--ink); }
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; background: var(--card); border: 3px solid var(--red); border-radius: 12px 4px 14px 6px; padding: 22px; }
+.price .sum { font-family: var(--hand); font-size: 64px; color: var(--red); line-height: 1; font-weight: 700; }
+.steps { display: grid; gap: 8px; padding-left: 0; list-style: none; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 12px; align-items: baseline; }
+.steps li::before { content: counter(s); font-family: var(--hand); font-size: 30px; color: var(--red); width: 26px; flex: none; }
+details { background: var(--card); border-radius: 6px; padding: 12px 16px; margin-bottom: 8px; }
+summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<main class="sheet">
+
+<section>
+  <span class="note">!</span>
+  <div class="eyebrow">Задачи из жизни на тетрадном листе</div>
+  <h1>Магазины и банки считают <span class="r">лучше вас</span></h1>
+  <p>На ценнике «−30% и ещё −20%», в банке «рассрочка без переплаты», в ипотеке «всего 30 лет». Каждая такая фраза рассчитана на то, что вы не успеете посчитать.</p>
+  <p>Ниже три живых расчёта. Подставьте свои цифры и посмотрите, сколько уходит мимо кошелька.</p>
+  <p><a class="btn" href="https://payform.ru/fed8mLz/" target="_blank" rel="noopener">Хочу тренажёр за 490 ₽</a></p>
+</section>
+
+<section id="sale">
+  <span class="note">?</span>
+  <h2>Задача 1. <span class="r">Скидка на скидку</span></h2>
+  <p>Магазин пишет: «−30% и ещё −20% на кассе». Большинство в голове складывает: 50%. А вторая скидка считается от уже уменьшенной цены.</p>
+  <div class="calc" aria-live="polite">
+    <div class="row">
+      <label for="s-price">Цена, ₽<input id="s-price" type="number" value="10000" min="0" step="100"></label>
+      <label for="s-d1">Первая скидка, %<input id="s-d1" type="number" value="30" min="0" max="99"></label>
+      <label for="s-d2">Вторая скидка, %<input id="s-d2" type="number" value="20" min="0" max="99"></label>
+    </div>
+    <div class="res">
+      <div><div class="k">Кажется, что скидка</div><div class="wrong" id="s-think">50%</div></div>
+      <div><div class="k">На самом деле</div><div class="v bad" id="s-real">44%</div></div>
+      <div><div class="k">Заплатите</div><div class="v" id="s-pay">5 600 ₽</div></div>
+    </div>
+  </div>
+  <p>А теперь любимый приём перед распродажей: цену <span class="hl">за неделю поднимают на 50%</span>, а потом дают «скидку 40%». Было 3 000 ₽, стало 4 500 ₽, после «скидки» 2 700 ₽. Реальная скидка 10%, а на ценнике написано 40.</p>
+</section>
+
+<section id="installment">
+  <span class="note">!</span>
+  <h2>Задача 2. <span class="r">Рассрочка «0%»</span></h2>
+  <p>Банк не берёт процентов, это правда. Но магазин часто даёт скидку тем, кто платит сразу. Её вы и теряете.</p>
+  <div class="calc" aria-live="polite">
+    <div class="row">
+      <label for="i-price">Цена в рассрочку, ₽<input id="i-price" type="number" value="60000" min="0" step="1000"></label>
+      <label for="i-disc">Скидка при оплате сразу, %<input id="i-disc" type="number" value="10" min="0" max="50"></label>
+      <label for="i-m">Месяцев<input id="i-m" type="number" value="12" min="1" max="60"></label>
+    </div>
+    <div class="res">
+      <div><div class="k">Платёж в месяц</div><div class="v" id="i-pay">5 000 ₽</div></div>
+      <div><div class="k">Сразу заплатили бы</div><div class="v ok" id="i-cash">54 000 ₽</div></div>
+      <div><div class="k">Переплата за «0%»</div><div class="v bad" id="i-over">6 000 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="mortgage">
+  <span class="note">?</span>
+  <h2>Задача 3. <span class="r">Ипотека</span>: сколько вы отдадите банку</h2>
+  <p>Срок побольше, платёж поменьше: звучит разумно. Двигайте ползунки и смотрите, что происходит с переплатой.</p>
+  <div class="calc" aria-live="polite">
+    <div class="row">
+      <label for="m-sum">Сумма кредита, ₽<input id="m-sum" type="number" value="5000000" min="100000" step="100000"></label>
+      <label for="m-rate">Ставка: <span id="m-rate-v">18</span>% годовых<input id="m-rate" type="range" min="3" max="30" value="18"></label>
+      <label for="m-years">Срок: <span id="m-years-v">30</span> лет<input id="m-years" type="range" min="5" max="30" value="30"></label>
+    </div>
+    <div class="res">
+      <div><div class="k">Платёж в месяц</div><div class="v" id="m-pay">75 400 ₽</div></div>
+      <div><div class="k">Отдадите банку всего</div><div class="v" id="m-total">27 130 000 ₽</div></div>
+      <div><div class="k">Из них переплата</div><div class="v bad" id="m-over">22 130 000 ₽</div></div>
+    </div>
+    <p class="small" id="m-cmp" style="margin-top:12px"></p>
+  </div>
+  <p class="small">Расчёт для аннуитетного платежа, как в большинстве банков. Без страховок и комиссий.</p>
+</section>
+
+<section>
+  <span class="note">5</span>
+  <h2>Почему мы <span class="r">не считаем</span></h2>
+  <p>В школе проценты давали формулами: «найдите 15% от числа». Никто не показывал, как это выглядит у кассы, где на подумать три секунды, а продавец уже пробивает.</p>
+  <p>Калькулятор не спасает: он посчитает, только если вы знаете, <b>что</b> считать. Скидку от какой цены? Переплату за какой срок? Обман прячется именно в этом вопросе.</p>
+  <p class="hand">Хорошая новость: этих приёмов всего восемь. Их можно выучить за неделю.</p>
+</section>
+
+<section id="trainer">
+  <span class="note">!</span>
+  <div class="eyebrow">Решение</div>
+  <h2>Тренажёр <span class="r">«Не дай себя обмануть»</span></h2>
+  <p>PDF-тетрадь в клетку на 18 страниц. Каждый день один приём, 10 задач из магазина, кафе и банка, «ловушка дня» и ответы в конце. 15 минут в день, без калькулятора.</p>
+  <div class="days">
+    <div><b>День 0</b><span>Замер: насколько вас легко обмануть. Засекаете время</span></div>
+    <div><b>День 1</b><span>Кэшбэк, чаевые, налог: 10%, 1% и 5% за секунду</span></div>
+    <div><b>День 2</b><span>Ценник со скидкой: 20, 25, 50 и 75%</span></div>
+    <div><b>День 3</b><span>Странные скидки: 35%, 15%, 99%</span></div>
+    <div><b>День 4</b><span>Распродажа: скидка на скидку</span></div>
+    <div><b>День 5</b><span>Сколько стоило на самом деле</span></div>
+    <div><b>День 6</b><span>Банк: вклад, кредит, ипотека, рассрочка</span></div>
+    <div><b>День 7</b><span>Контрольная и сравнение с днём 0</span></div>
+    <div><b>Бонус</b><span>Таблица переплаты по ипотеке на каждый 1 млн ₽: ставки от 6 до 22%, сроки от 10 до 30 лет</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>Для кого</h2>
+  <div class="who">
+    <div><strong>Кто «всегда был гуманитарием»</strong>Объясняем на ценниках и чеках, а не формулами.</div>
+    <div><strong>Кто выбирает ипотеку или кредит</strong>Поймёте, сколько на самом деле стоит лишний год срока.</div>
+    <div><strong>Кто любит распродажи</strong>Будете видеть, где скидка настоящая, а где цену подняли заранее.</div>
+    <div><strong>Родители</strong>Задачи из жизни, которые можно решать вместе с ребёнком.</div>
+  </div>
+</section>
+
+<section id="buy">
+  <span class="note">5</span>
+  <h2>Как получить</h2>
+  <ol class="steps">
+    <li>Нажимаете кнопку и оплачиваете 490 ₽ через защищённую форму Продамус.</li>
+    <li><span><b>Внимательно впишите свою электронную почту.</b> Доступ к тренажёру придёт именно на неё, вместе с чеком.</span></li>
+    <li>Открываете письмо, скачиваете PDF и решаете по 15 минут в день: с телефона или на распечатке.</li>
+  </ol>
+  <p class="small">Письмо не пришло за 10 минут? Проверьте папку «Спам» и «Промоакции». Если и там нет, напишите на mdandreeva1985@gmail.com и укажите почту, на которую оплачивали.</p>
+  <div class="price">
+    <div>
+      <div class="small">Тренажёр + бонусная таблица</div>
+      <div class="sum">490 ₽</div>
+      <div class="small">Меньше, чем одна переплата за «рассрочку 0%»</div>
+    </div>
+    <a class="btn" href="https://payform.ru/fed8mLz/" target="_blank" rel="noopener">Получить тренажёр</a>
+  </div>
+</section>
+
+<section>
+  <h2>Вопросы</h2>
+  <details><summary>Я плохо помню школьную математику. Справлюсь?</summary><p>Да. Тренажёр начинается с 10% и 1%, а это просто перенос запятой. Сложных формул нет, только приёмы для счёта в уме.</p></details>
+  <details><summary>Нужен ли принтер?</summary><p>Нет. Можно решать с телефона или планшета и записывать ответы в блокнот. Если удобнее на бумаге, PDF печатается на обычном А4.</p></details>
+  <details><summary>Когда и куда придёт доступ?</summary><p>Сразу после оплаты, на электронную почту, которую вы указали в форме оплаты. Поэтому проверьте адрес перед оплатой: ошибка в одной букве, и письмо уйдёт не вам.</p></details>
+  <details><summary>Это курс с вебинарами?</summary><p>Нет. Это тетрадь-тренажёр: вы занимаетесь сами в удобное время, никаких созвонов и чатов.</p></details>
+</section>
+
+<footer>
+  <p>Продавец: ИП Андреева Мария Дмитриевна · ИНН 143000978153 · ОГРНИП 320144700041110<br>
+  Связь: mdandreeva1985@gmail.com</p>
+  <p>Оплата проходит через сервис Продамус, чек по 54-ФЗ приходит на почту. Оплачивая, вы принимаете условия
+  <a href="https://mdandreeva.payform.ru/rest/school/getPublicOffer?offerId=93126" target="_blank" rel="noopener">публичной оферты</a>.</p>
+</footer>
+</main>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const rub = (v) => Math.round(v).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+  const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
+  const pct = (v) => (Math.round(v * 10) / 10).toLocaleString('ru-RU') + '%';
+
+  function sale() {
+    const p = num('s-price', 0), a = num('s-d1', 0) / 100, b = num('s-d2', 0) / 100;
+    const pay = p * (1 - a) * (1 - b);
+    $('s-think').textContent = pct((a + b) * 100);
+    $('s-real').textContent = pct((1 - (1 - a) * (1 - b)) * 100);
+    $('s-pay').textContent = rub(pay);
+  }
+  function inst() {
+    const p = num('i-price', 0), d = num('i-disc', 0) / 100, m = Math.max(1, num('i-m', 12));
+    $('i-pay').textContent = rub(p / m);
+    $('i-cash').textContent = rub(p * (1 - d));
+    $('i-over').textContent = rub(p * d);
+  }
+  function ann(P, rate, years) {
+    const r = rate / 100 / 12, n = years * 12;
+    return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+  }
+  function mort() {
+    const P = num('m-sum', 0), rate = num('m-rate', 18), y = num('m-years', 30);
+    $('m-rate-v').textContent = rate; $('m-years-v').textContent = y;
+    const pay = ann(P, rate, y), total = pay * y * 12;
+    $('m-pay').textContent = rub(pay);
+    $('m-total').textContent = rub(total);
+    $('m-over').textContent = rub(total - P);
+    if (y > 10) {
+      const y2 = y - 10, pay2 = ann(P, rate, y2), over2 = pay2 * y2 * 12 - P;
+      $('m-cmp').textContent = 'На ' + y2 + ' лет платёж был бы ' + rub(pay2) + ' (больше на ' + rub(pay2 - pay) +
+        '), а переплата меньше на ' + rub((total - P) - over2) + '.';
+    } else { $('m-cmp').textContent = ''; }
+  }
+  ['s-price', 's-d1', 's-d2'].forEach((id) => $(id).addEventListener('input', sale));
+  ['i-price', 'i-disc', 'i-m'].forEach((id) => $(id).addEventListener('input', inst));
+  ['m-sum', 'm-rate', 'm-years'].forEach((id) => $(id).addEventListener('input', mort));
+  sale(); inst(); mort();
+})();
+</script>
+
+</body>
+</html>
