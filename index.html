@@ -105,6 +105,30 @@ details { background: var(--card); border-radius: 6px; padding: 12px 16px; margi
 summary { cursor: pointer; font-weight: 700; color: var(--ink); }
 footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Картинка таблицы: макет окна Google Таблиц. Сознательно светлый в обеих темах, как настоящий скриншот. */
+.mocks { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-block: 18px; }
+.mock { background: #ffffff; color: #202124; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 24px rgba(20, 30, 60, .18); font: 13px/1.35 'Golos Text', Arial, sans-serif; min-width: 0; }
+.mock .bar { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #f1f3f4; border-bottom: 1px solid #dadce0; font-weight: 600; }
+.mock .ico { width: 18px; height: 22px; border-radius: 3px; background: #0f9d58; position: relative; flex: none; }
+.mock .ico::after { content: ""; position: absolute; inset: 7px 4px 5px; border: 2px solid #fff; border-radius: 1px; }
+.mock .grid { display: grid; grid-template-columns: 26px 1fr 78px 92px; }
+.mock .grid > div { border-right: 1px solid #e2e3e3; border-bottom: 1px solid #e2e3e3; padding: 5px 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock .h { background: #f8f9fa; color: #5f6368; text-align: center; font-size: 11px; }
+.mock .th { background: #1f4fa8; color: #fff; font-weight: 700; }
+.mock .in { background: #ffe36e; font-weight: 700; color: #1f4fa8; text-align: right; }
+.mock .ok { color: #2e8c57; font-weight: 700; }
+.mock .no { color: #c8342b; font-weight: 700; }
+.mock .big { color: #c8342b; font-weight: 700; text-align: right; background: #fbe3e1; }
+.mock .num { text-align: right; }
+.mock .tabs { display: flex; gap: 2px; padding: 6px 8px; background: #f1f3f4; border-top: 1px solid #dadce0; overflow: hidden; }
+.mock .tabs span { padding: 3px 9px; border-radius: 4px 4px 0 0; color: #5f6368; white-space: nowrap; font-size: 12px; }
+.mock .tabs .on { background: #fff; color: #1f4fa8; font-weight: 700; box-shadow: inset 0 -2px 0 #1f4fa8; }
+.mock-cap { font-family: var(--hand); font-size: 24px; color: var(--red); text-align: center; margin-top: 6px; }
+.benefits { display: grid; gap: 10px; margin-top: 8px; }
+.benefits div { display: grid; grid-template-columns: 34px 1fr; gap: 10px; background: var(--card); padding: 12px 14px; border-radius: 6px; min-width: 0; }
+.benefits i { font-style: normal; font-family: var(--hand); font-size: 30px; color: var(--red); line-height: 1; text-align: center; }
+.benefits b { color: var(--ink); }
 </style>
 
 <style>body{margin:0}</style>
@@ -118,7 +142,7 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <h1>Магазины и банки считают <span class="r">лучше вас</span></h1>
   <p>На ценнике «−30% и ещё −20%», в банке «рассрочка без переплаты», в ипотеке «всего 30 лет». Каждая такая фраза рассчитана на то, что вы не успеете посчитать.</p>
   <p>Ниже три живых расчёта. Подставьте свои цифры и посмотрите, сколько уходит мимо кошелька.</p>
-  <p><a class="btn" href="https://payform.ru/fed8mLz/" target="_blank" rel="noopener">Хочу тренажёр за 490 ₽</a></p>
+  <p><a class="btn" href="https://payform.ru/fdd8xX6/" target="_blank" rel="noopener">Хочу тренажёр за 490 ₽</a></p>
 </section>
 
 <section id="sale">
@@ -190,8 +214,55 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <span class="note">!</span>
   <div class="eyebrow">Решение</div>
   <h2>Таблица и тренажёр <span class="r">«Не дай себя обмануть»</span></h2>
-  <p><b>Таблица-калькулятор</b> в Google Таблицах, которая живёт у вас в телефоне: бюджет месяца с «самой дырявой категорией» и те же три калькулятора, что на этой странице, только для ваших цифр.</p>
-  <p><b>Тренажёр внутри той же таблицы:</b> каждый день один приём, «ловушка дня» и 10 задач из магазина, кафе и банка. Вписываете ответ, таблица сразу пишет «верно» или «ещё раз» и считает ваш прогресс. 15 минут в день, без калькулятора. И та же тетрадь в PDF, если удобнее на бумаге.</p>
+  <p>Это <b>Excel-таблица</b>, которая работает в бесплатных Google Таблицах: открывается с телефона, как приложение, и её можно скачать в Excel. Вписываете свои цифры в жёлтые клетки, остальное она считает сама.</p>
+
+  <div class="mocks" aria-label="Как выглядит таблица">
+    <div>
+      <div class="mock" role="img" aria-label="Лист «Скидка на скидку»: цена 10 000, скидки 30% и 20%, на самом деле 44%, заплатите 5 600">
+        <div class="bar"><span class="ico"></span>Не дай себя обмануть: таблица и тренажёр</div>
+        <div class="grid">
+          <div class="h"></div><div class="h">B</div><div class="h">C</div><div class="h">D</div>
+          <div class="h">5</div><div>Цена без скидки</div><div class="in">10 000 ₽</div><div></div>
+          <div class="h">6</div><div>Первая скидка</div><div class="in">30%</div><div></div>
+          <div class="h">7</div><div>Вторая скидка</div><div class="in">20%</div><div></div>
+          <div class="h">9</div><div>Кажется, что скидка</div><div class="num" style="color:#6b6b6b">50%</div><div></div>
+          <div class="h">10</div><div><b>На самом деле</b></div><div class="big">44%</div><div></div>
+          <div class="h">11</div><div>Вы заплатите</div><div class="num"><b>5 600 ₽</b></div><div></div>
+          <div class="h">13</div><div>Разница с ожиданием</div><div class="big">600 ₽</div><div></div>
+        </div>
+        <div class="tabs"><span>Бюджет месяца</span><span class="on">Скидка на скидку</span><span>Рассрочка 0%</span><span>Кредит и ипотека</span></div>
+      </div>
+      <div class="mock-cap">калькуляторы: ваши цифры, готовый ответ</div>
+    </div>
+    <div>
+      <div class="mock" role="img" aria-label="Лист «День 4» тренажёра: задачи, ответы и проверка «верно» или «ещё раз»">
+        <div class="bar"><span class="ico"></span>Не дай себя обмануть: таблица и тренажёр</div>
+        <div class="grid">
+          <div class="h"></div><div class="h">Задача</div><div class="h">Ответ</div><div class="h">Проверка</div>
+          <div class="h">1</div><div>10 000 ₽, −30% и −20%. Цена?</div><div class="in">5600</div><div class="ok">✓ верно</div>
+          <div class="h">2</div><div>−50% и ещё −20%: скидка?</div><div class="in">70</div><div class="no">✗ ещё раз</div>
+          <div class="h">3</div><div>5 000 ₽, −10% и −10%</div><div class="in">4050</div><div class="ok">✓ верно</div>
+          <div class="h">4</div><div>1 000 ₽: +20%, потом −20%</div><div class="in">960</div><div class="ok">✓ верно</div>
+          <div class="h"></div><div><b>Верно:</b></div><div class="num"><b style="color:#2e8c57">9</b></div><div>из 10</div>
+        </div>
+        <div class="tabs"><span>Мой прогресс</span><span>День 3</span><span class="on">День 4</span><span>День 5</span><span>День 6</span></div>
+      </div>
+      <div class="mock-cap">тренажёр сам проверяет ответы</div>
+    </div>
+  </div>
+
+  <h2 style="margin-top:20px">Что внутри и <span class="r">что вам это даёт</span></h2>
+  <div class="benefits">
+    <div><i>1</i><span><b>Бюджет месяца.</b> Доходы, траты по 12 категориям, план и факт. Таблица сама находит «самую дырявую категорию». Вы видите, куда утекают деньги, а не гадаете в конце месяца.</span></div>
+    <div><i>2</i><span><b>Скидка на скидку.</b> Вписываете цену и скидки с ценника и сразу видите настоящую скидку и цену «до распродажи». Перестаёте покупать то, что только выглядит выгодным.</span></div>
+    <div><i>3</i><span><b>Рассрочка «0%».</b> Сравнивает рассрочку с оплатой сразу, со страховками и СМС. Вы знаете цену «бесплатной» рассрочки до того, как подписали договор.</span></div>
+    <div><i>4</i><span><b>Кредит и ипотека.</b> Платёж, сколько отдадите банку и что будет на другом сроке. Видите, где один лишний год стоит миллионы.</span></div>
+    <div><i>5</i><span><b>Тренажёр на 8 дней.</b> Приём, ловушка дня и 10 задач. Вписываете ответ, таблица сразу пишет «верно» или «ещё раз». Учитесь считать сами, и у кассы калькулятор больше не нужен.</span></div>
+    <div><i>6</i><span><b>Мой прогресс.</b> Сколько задач решено верно и насколько быстрее вы стали считать к седьмому дню.</span></div>
+    <div><i>7</i><span><b>Бонус: ипотека на 1 млн.</b> Платёж и переплата при ставках от 6 до 22% и сроках от 10 до 30 лет. И та же тетрадь в PDF, если удобнее на бумаге.</span></div>
+  </div>
+
+  <h2 style="margin-top:24px">Тренажёр по дням</h2>
   <div class="days">
     <div><b>День 0</b><span>Замер: насколько вас легко обмануть. Засекаете время</span></div>
     <div><b>День 1</b><span>Кэшбэк, чаевые, налог: 10%, 1% и 5% за секунду</span></div>
@@ -230,7 +301,7 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
       <div class="sum">490 ₽</div>
       <div class="small">Меньше, чем одна переплата за «рассрочку 0%»</div>
     </div>
-    <a class="btn" href="https://payform.ru/fed8mLz/" target="_blank" rel="noopener">Получить тренажёр</a>
+    <a class="btn" href="https://payform.ru/fdd8xX6/" target="_blank" rel="noopener">Получить тренажёр</a>
   </div>
 </section>
 
