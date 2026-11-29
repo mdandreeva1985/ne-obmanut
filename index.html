@@ -53,9 +53,7 @@ body {
 @media (min-width: 720px) {
   .sheet { padding-left: 88px; }
   .sheet::before { content: ""; position: absolute; left: 64px; top: 0; bottom: 0; width: 2px; background: var(--margin); }
-  .note { position: absolute; left: 14px; width: 40px; text-align: center; font-family: var(--hand); font-size: 46px; color: var(--red); line-height: 1; }
 }
-@media (max-width: 719px) { .note { display: none; } }
 section { position: relative; padding-block: 28px; }
 h1, h2 { font-family: var(--hand); color: var(--ink); line-height: 1.05; text-wrap: balance; margin: 0 0 12px; font-weight: 700; }
 h1 { font-size: clamp(46px, 9vw, 72px); }
@@ -137,7 +135,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 <main class="sheet">
 
 <section>
-  <span class="note">!</span>
   <div class="eyebrow">Задачи из жизни на тетрадном листе</div>
   <h1>Магазины и банки считают <span class="r">лучше вас</span></h1>
   <p>На ценнике «−30% и ещё −20%», в банке «рассрочка без переплаты», в ипотеке «всего 30 лет». Каждая такая фраза рассчитана на то, что вы не успеете посчитать.</p>
@@ -146,7 +143,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section id="sale">
-  <span class="note">?</span>
   <h2>Задача 1. <span class="r">Скидка на скидку</span></h2>
   <p>Магазин пишет: «−30% и ещё −20% на кассе». Большинство в голове складывает: 50%. А вторая скидка считается от уже уменьшенной цены.</p>
   <div class="calc">
@@ -162,7 +158,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section id="installment">
-  <span class="note">!</span>
   <h2>Задача 2. <span class="r">Рассрочка «0%»</span></h2>
   <p>Банк не берёт процентов, это правда. Но магазин часто даёт скидку тем, кто платит сразу. Её вы и теряете.</p>
   <div class="calc">
@@ -176,7 +171,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section id="mortgage">
-  <span class="note">?</span>
   <h2>Задача 3. <span class="r">Ипотека</span>: сколько вы отдадите банку</h2>
   <p>Срок побольше, платёж поменьше: звучит разумно. Смотрите, что при этом происходит с переплатой.</p>
   <div class="calc">
@@ -193,7 +187,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section>
-  <span class="note">5</span>
   <h2>Почему мы <span class="r">не считаем</span></h2>
   <p>В школе проценты давали формулами: «найдите 15% от числа». Никто не показывал, как это выглядит у кассы, где на подумать три секунды, а продавец уже пробивает.</p>
   <p>Калькулятор не спасает: он посчитает, только если вы знаете, <b>что</b> считать. Скидку от какой цены? Переплату за какой срок? Обман прячется именно в этом вопросе.</p>
@@ -201,7 +194,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section id="trainer">
-  <span class="note">!</span>
   <div class="eyebrow">Решение</div>
   <h2>Таблица и тренажёр <span class="r">«Не дай себя обмануть»</span></h2>
   <p>Это <b>Excel-таблица</b>, которая работает в бесплатных Google Таблицах: открывается с телефона, как приложение, и её можно скачать в Excel. Вписываете свои цифры в жёлтые клетки, остальное она считает сама.</p>
@@ -277,7 +269,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 </section>
 
 <section id="buy">
-  <span class="note">5</span>
   <h2>Как получить</h2>
   <ol class="steps">
     <li>Нажимаете кнопку и оплачиваете 490 ₽ через защищённую форму Продамус.</li>
