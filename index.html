@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Скидка на скидку, рассрочка 0%, ипотека: таблица-калькулятор и тренажёр на 7 дней по 15 минут.">
+<meta name="description" content="Скидка на скидку, рассрочка 0%, ипотека: таблица-калькулятор и тренажёр на неделю по 15 минут.">
 <meta property="og:title" content="Не дай себя обмануть">
 <meta property="og:description" content="Магазины и банки считают лучше вас. Таблица-калькулятор и тренажёр за 490 ₽.">
 <title>Не дай себя обмануть</title>
@@ -141,7 +141,7 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <div class="eyebrow">Задачи из жизни на тетрадном листе</div>
   <h1>Магазины и банки считают <span class="r">лучше вас</span></h1>
   <p>На ценнике «−30% и ещё −20%», в банке «рассрочка без переплаты», в ипотеке «всего 30 лет». Каждая такая фраза рассчитана на то, что вы не успеете посчитать.</p>
-  <p>Ниже три живых расчёта. Подставьте свои цифры и посмотрите, сколько уходит мимо кошелька.</p>
+  <p>Ниже три расчёта на обычных примерах. Свои цифры вы подставите в таблице, которая идёт вместе с тренажёром.</p>
   <p><a class="btn" href="https://payform.ru/fdd8xX6/" target="_blank" rel="noopener">Хочу тренажёр за 490 ₽</a></p>
 </section>
 
@@ -149,17 +149,14 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <span class="note">?</span>
   <h2>Задача 1. <span class="r">Скидка на скидку</span></h2>
   <p>Магазин пишет: «−30% и ещё −20% на кассе». Большинство в голове складывает: 50%. А вторая скидка считается от уже уменьшенной цены.</p>
-  <div class="calc" aria-live="polite">
-    <div class="row">
-      <label for="s-price">Цена, ₽<input id="s-price" type="number" value="10000" min="0" step="100"></label>
-      <label for="s-d1">Первая скидка, %<input id="s-d1" type="number" value="30" min="0" max="99"></label>
-      <label for="s-d2">Вторая скидка, %<input id="s-d2" type="number" value="20" min="0" max="99"></label>
-    </div>
+  <div class="calc">
+    <div class="small">Пример: куртка за 10 000 ₽, скидка 30% и ещё 20% на кассе</div>
     <div class="res">
-      <div><div class="k">Кажется, что скидка</div><div class="wrong" id="s-think">50%</div></div>
-      <div><div class="k">На самом деле</div><div class="v bad" id="s-real">44%</div></div>
-      <div><div class="k">Заплатите</div><div class="v" id="s-pay">5 600 ₽</div></div>
+      <div><div class="k">Кажется, что скидка</div><div class="wrong">50%</div></div>
+      <div><div class="k">На самом деле</div><div class="v bad">44%</div></div>
+      <div><div class="k">Заплатите</div><div class="v">5 600 ₽</div></div>
     </div>
+    <p class="small" style="margin-top:10px">10 000 − 30% = 7 000. Ещё −20% уже от 7 000: это 1 400, а не 2 000. Итого 5 600 ₽.</p>
   </div>
   <p>А теперь любимый приём перед распродажей: цену <span class="hl">за неделю поднимают на 50%</span>, а потом дают «скидку 40%». Было 3 000 ₽, стало 4 500 ₽, после «скидки» 2 700 ₽. Реальная скидка 10%, а на ценнике написано 40.</p>
 </section>
@@ -168,16 +165,12 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <span class="note">!</span>
   <h2>Задача 2. <span class="r">Рассрочка «0%»</span></h2>
   <p>Банк не берёт процентов, это правда. Но магазин часто даёт скидку тем, кто платит сразу. Её вы и теряете.</p>
-  <div class="calc" aria-live="polite">
-    <div class="row">
-      <label for="i-price">Цена в рассрочку, ₽<input id="i-price" type="number" value="60000" min="0" step="1000"></label>
-      <label for="i-disc">Скидка при оплате сразу, %<input id="i-disc" type="number" value="10" min="0" max="50"></label>
-      <label for="i-m">Месяцев<input id="i-m" type="number" value="12" min="1" max="60"></label>
-    </div>
+  <div class="calc">
+    <div class="small">Пример: телефон за 60 000 ₽ в рассрочку на 12 месяцев, а при оплате сразу скидка 10%</div>
     <div class="res">
-      <div><div class="k">Платёж в месяц</div><div class="v" id="i-pay">5 000 ₽</div></div>
-      <div><div class="k">Сразу заплатили бы</div><div class="v ok" id="i-cash">54 000 ₽</div></div>
-      <div><div class="k">Переплата за «0%»</div><div class="v bad" id="i-over">6 000 ₽</div></div>
+      <div><div class="k">Платёж в месяц</div><div class="v">5 000 ₽</div></div>
+      <div><div class="k">Сразу заплатили бы</div><div class="v ok">54 000 ₽</div></div>
+      <div><div class="k">Переплата за «0%»</div><div class="v bad">6 000 ₽</div></div>
     </div>
   </div>
 </section>
@@ -185,20 +178,17 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
 <section id="mortgage">
   <span class="note">?</span>
   <h2>Задача 3. <span class="r">Ипотека</span>: сколько вы отдадите банку</h2>
-  <p>Срок побольше, платёж поменьше: звучит разумно. Двигайте ползунки и смотрите, что происходит с переплатой.</p>
-  <div class="calc" aria-live="polite">
-    <div class="row">
-      <label for="m-sum">Сумма кредита, ₽<input id="m-sum" type="number" value="5000000" min="100000" step="100000"></label>
-      <label for="m-rate">Ставка: <span id="m-rate-v">18</span>% годовых<input id="m-rate" type="range" min="3" max="30" value="18"></label>
-      <label for="m-years">Срок: <span id="m-years-v">30</span> лет<input id="m-years" type="range" min="5" max="30" value="30"></label>
-    </div>
+  <p>Срок побольше, платёж поменьше: звучит разумно. Смотрите, что при этом происходит с переплатой.</p>
+  <div class="calc">
+    <div class="small">Пример: ипотека 6 000 000 ₽ под 18% годовых</div>
     <div class="res">
-      <div><div class="k">Платёж в месяц</div><div class="v" id="m-pay">75 400 ₽</div></div>
-      <div><div class="k">Отдадите банку всего</div><div class="v" id="m-total">27 130 000 ₽</div></div>
-      <div><div class="k">Из них переплата</div><div class="v bad" id="m-over">22 130 000 ₽</div></div>
+      <div><div class="k">На 30 лет: платёж</div><div class="v">90 425 ₽</div></div>
+      <div><div class="k">Отдадите банку всего</div><div class="v">32,6 млн ₽</div></div>
+      <div><div class="k">Из них переплата</div><div class="v bad">26,6 млн ₽</div></div>
     </div>
-    <p class="small" id="m-cmp" style="margin-top:12px"></p>
+    <p class="small" style="margin-top:12px">На 20 лет платёж всего на 2 174 ₽ больше, а переплата меньше на 10,3 млн ₽.</p>
   </div>
+  <p>А если каждый месяц вносить <span class="hl">сверху всего 10 000 ₽</span>, ипотека закроется за 12,7 года вместо 30, а переплата будет 9,3 млн вместо 26,6 млн. <b>Минус 17 млн ₽.</b> В таблице вы подставите свою ипотеку и свою сумму.</p>
   <p class="small">Расчёт для аннуитетного платежа, как в большинстве банков. Без страховок и комиссий.</p>
 </section>
 
@@ -207,7 +197,7 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <h2>Почему мы <span class="r">не считаем</span></h2>
   <p>В школе проценты давали формулами: «найдите 15% от числа». Никто не показывал, как это выглядит у кассы, где на подумать три секунды, а продавец уже пробивает.</p>
   <p>Калькулятор не спасает: он посчитает, только если вы знаете, <b>что</b> считать. Скидку от какой цены? Переплату за какой срок? Обман прячется именно в этом вопросе.</p>
-  <p class="hand">Хорошая новость: этих приёмов всего восемь. Их можно выучить за неделю.</p>
+  <p class="hand">Хорошая новость: этому можно научиться за неделю, по 15 минут в день.</p>
 </section>
 
 <section id="trainer">
@@ -257,9 +247,10 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
     <div><i>2</i><span><b>Скидка на скидку.</b> Вписываете цену и скидки с ценника и сразу видите настоящую скидку и цену «до распродажи». Перестаёте покупать то, что только выглядит выгодным.</span></div>
     <div><i>3</i><span><b>Рассрочка «0%».</b> Сравнивает рассрочку с оплатой сразу, со страховками и СМС. Вы знаете цену «бесплатной» рассрочки до того, как подписали договор.</span></div>
     <div><i>4</i><span><b>Кредит и ипотека.</b> Платёж, сколько отдадите банку и что будет на другом сроке. Видите, где один лишний год стоит миллионы.</span></div>
-    <div><i>5</i><span><b>Тренажёр на 8 дней.</b> Приём, ловушка дня и 10 задач. Вписываете ответ, таблица сразу пишет «верно» или «ещё раз». Учитесь считать сами, и у кассы калькулятор больше не нужен.</span></div>
+    <div><i>5</i><span><b>Тренажёр на неделю.</b> Приём, ловушка дня и 10 задач. Вписываете ответ, таблица сразу пишет «верно» или «ещё раз». Учитесь считать сами, и у кассы калькулятор больше не нужен.</span></div>
     <div><i>6</i><span><b>Мой прогресс.</b> Сколько задач решено верно и насколько быстрее вы стали считать к седьмому дню.</span></div>
-    <div><i>7</i><span><b>Бонус: ипотека на 1 млн.</b> Платёж и переплата при ставках от 6 до 22% и сроках от 10 до 30 лет. И та же тетрадь в PDF, если удобнее на бумаге.</span></div>
+    <div><i>7</i><span><b>Бонус: досрочное погашение ипотеки.</b> Вводите свою ипотеку и сумму, которую можете добавлять каждый месяц, и видите, на сколько лет раньше её закроете и сколько сэкономите. Например, +10 000 ₽ в месяц к ипотеке 6 млн под 18% экономят 17 млн ₽.</span></div>
+    <div><i>+</i><span><b>Тетрадь в PDF.</b> Те же задачи на бумаге, если удобнее распечатать.</span></div>
   </div>
 
   <h2 style="margin-top:24px">Тренажёр по дням</h2>
@@ -272,7 +263,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
     <div><b>День 5</b><span>Сколько стоило на самом деле</span></div>
     <div><b>День 6</b><span>Банк: вклад, кредит, ипотека, рассрочка</span></div>
     <div><b>День 7</b><span>Контрольная и сравнение с днём 0</span></div>
-    <div><b>Бонус</b><span>Таблица переплаты по ипотеке на каждый 1 млн ₽: ставки от 6 до 22%, сроки от 10 до 30 лет</span></div>
   </div>
 </section>
 
@@ -297,7 +287,7 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <p class="small">Письмо не пришло за 10 минут? Проверьте папку «Спам» и «Промоакции». Если и там нет, напишите на mdandreeva1985@gmail.com и укажите почту, на которую оплачивали.</p>
   <div class="price">
     <div>
-      <div class="small">Таблица-калькулятор + тренажёр на 8 дней + PDF</div>
+      <div class="small">Таблица-калькулятор + тренажёр на неделю + PDF</div>
       <div class="sum">490 ₽</div>
       <div class="small">Меньше, чем одна переплата за «рассрочку 0%»</div>
     </div>
@@ -320,50 +310,6 @@ footer { padding-top: 24px; font-size: 13px; color: var(--muted); }
   <a href="https://mdandreeva.payform.ru/rest/school/getPublicOffer?offerId=93126" target="_blank" rel="noopener">публичной оферты</a>.</p>
 </footer>
 </main>
-
-<script>
-(function () {
-  const $ = (id) => document.getElementById(id);
-  const rub = (v) => Math.round(v).toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
-  const num = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
-  const pct = (v) => (Math.round(v * 10) / 10).toLocaleString('ru-RU') + '%';
-
-  function sale() {
-    const p = num('s-price', 0), a = num('s-d1', 0) / 100, b = num('s-d2', 0) / 100;
-    const pay = p * (1 - a) * (1 - b);
-    $('s-think').textContent = pct((a + b) * 100);
-    $('s-real').textContent = pct((1 - (1 - a) * (1 - b)) * 100);
-    $('s-pay').textContent = rub(pay);
-  }
-  function inst() {
-    const p = num('i-price', 0), d = num('i-disc', 0) / 100, m = Math.max(1, num('i-m', 12));
-    $('i-pay').textContent = rub(p / m);
-    $('i-cash').textContent = rub(p * (1 - d));
-    $('i-over').textContent = rub(p * d);
-  }
-  function ann(P, rate, years) {
-    const r = rate / 100 / 12, n = years * 12;
-    return r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
-  }
-  function mort() {
-    const P = num('m-sum', 0), rate = num('m-rate', 18), y = num('m-years', 30);
-    $('m-rate-v').textContent = rate; $('m-years-v').textContent = y;
-    const pay = ann(P, rate, y), total = pay * y * 12;
-    $('m-pay').textContent = rub(pay);
-    $('m-total').textContent = rub(total);
-    $('m-over').textContent = rub(total - P);
-    if (y > 10) {
-      const y2 = y - 10, pay2 = ann(P, rate, y2), over2 = pay2 * y2 * 12 - P;
-      $('m-cmp').textContent = 'На ' + y2 + ' лет платёж был бы ' + rub(pay2) + ' (больше на ' + rub(pay2 - pay) +
-        '), а переплата меньше на ' + rub((total - P) - over2) + '.';
-    } else { $('m-cmp').textContent = ''; }
-  }
-  ['s-price', 's-d1', 's-d2'].forEach((id) => $(id).addEventListener('input', sale));
-  ['i-price', 'i-disc', 'i-m'].forEach((id) => $(id).addEventListener('input', inst));
-  ['m-sum', 'm-rate', 'm-years'].forEach((id) => $(id).addEventListener('input', mort));
-  sale(); inst(); mort();
-})();
-</script>
 
 </body>
 </html>
